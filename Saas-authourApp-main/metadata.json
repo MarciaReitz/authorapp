@@ -1,0 +1,7 @@
+{
+  "name": "AuthorApp",
+  "description": "Plataforma para autores com foco, captura de ideias via voz e relatórios inteligentes com IA Gemini.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

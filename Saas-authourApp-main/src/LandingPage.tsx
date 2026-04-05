@@ -9,9 +9,11 @@ import { KIWIFY_LINKS, PRICING, SUPPORT_EMAIL } from './constants';
 
 interface LandingPageProps {
   onStart: () => void;
+  onTerms: () => void;
+  onPrivacy: () => void;
 }
 
-export default function LandingPage({ onStart }: LandingPageProps) {
+export default function LandingPage({ onStart, onTerms, onPrivacy }: LandingPageProps) {
   return (
     <div className="min-h-screen bg-[#fdfdfb] text-[#111111] font-sans selection:bg-[#111111] selection:text-white">
       {/* Navigation */}
@@ -505,8 +507,8 @@ export default function LandingPage({ onStart }: LandingPageProps) {
           </div>
           <p className="text-sm text-[#6f6f6a]">© 2026 AuthorApp. Criado para quem nasceu para escrever.</p>
           <div className="flex gap-6 text-sm font-medium text-[#6f6f6a]">
-            <a href="#" className="hover:text-[#111]">Termos</a>
-            <a href="#" className="hover:text-[#111]">Privacidade</a>
+            <button onClick={onTerms} className="hover:text-[#111] transition-colors">Termos</button>
+            <button onClick={onPrivacy} className="hover:text-[#111] transition-colors">Privacidade</button>
             <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-[#111]">Contato</a>
           </div>
         </div>

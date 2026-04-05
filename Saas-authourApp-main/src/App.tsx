@@ -12,6 +12,8 @@ import { GoogleGenAI } from "@google/genai";
 import { jsPDF } from "jspdf";
 import { generateAIContent } from './services/aiService';
 import LandingPage from './LandingPage';
+import TermsPage from './TermsPage';
+import PrivacyPage from './PrivacyPage';
 import { KIWIFY_LINKS, SUPPORT_EMAIL } from './constants';
 
 // --- Tipos ---
@@ -267,6 +269,8 @@ export default function App() {
   const [trialEndsAt, setTrialEndsAt] = useState<string | null>(null);
   const [isTrialExpired, setIsTrialExpired] = useState(false);
   const [showLanding, setShowLanding] = useState(true);
+  const [showTerms, setShowTerms] = useState(false);
+  const [showPrivacy, setShowPrivacy] = useState(false);
   const [sessionLoading, setSessionLoading] = useState(true);
   const [notas, setNotas] = useState<Nota[]>([]);
   
@@ -743,8 +747,16 @@ Próximos passos:
     );
   }
 
+  if (showTerms) {
+    return <TermsPage onBack={() => setShowTerms(false)} />;
+  }
+
+  if (showPrivacy) {
+    return <PrivacyPage onBack={() => setShowPrivacy(false)} />;
+  }
+
   if (!usuarioAtual && showLanding) {
-    return <LandingPage onStart={() => setShowLanding(false)} />;
+    return <LandingPage onStart={() => setShowLanding(false)} onTerms={() => setShowTerms(true)} onPrivacy={() => setShowPrivacy(true)} />;
   }
 
   if (!usuarioAtual) {
